@@ -1,0 +1,29 @@
+{
+ "slug": "furkan-seneroglu",
+ "isim": "Furkan Şeneroğlu",
+ "ad": "Furkan",
+ "alt": "Grooming & Style Studio",
+ "monogram": "FŞ",
+ "sehir": "Bayburt",
+ "semt": "Bayburt / Merkez",
+ "adres": "Camiikebir, 69000 Bayburt/Merkez",
+ "whatsapp": "905377258939",
+ "instagram": "furkanseneroglu",
+ "acilis": "09:00",
+ "kapanis": "21:00",
+ "saat_yazi": "Her gün 09:00–21:00",
+ "adim": 30,
+ "gun": 7,
+ "api": "",
+ "hizmetler": [
+  {"id": "kesim",    "ad": "Saç Analizi ve Kesim",  "fiyat": "400 ₺",       "sure": 30},
+  {"id": "sakal",    "ad": "Sakal Tasarım",          "fiyat": "200 ₺",       "sure": 30},
+  {"id": "yikama",   "ad": "Saç Yıkama ve Bakım",    "fiyat": "200 ₺",       "sure": 30},
+  {"id": "komple",   "ad": "Komple Bakım Paketi", "alt": "Saç + Sakal + Yıkama", "fiyat": "600 ₺", "sure": 60, "one": true},
+  {"id": "agda",     "ad": "Ağda Uygulaması",        "fiyat": "100 ₺",       "sure": 30},
+  {"id": "brezilya", "ad": "Brezilya Fönü",          "fiyat": "İşleme göre", "sure": 120},
+  {"id": "keratin",  "ad": "Keratin Botoks",         "fiyat": "İşleme göre", "sure": 120},
+  {"id": "perma",    "ad": "Perma",                  "fiyat": "İşleme göre", "sure": 90}
+ ],
+ "ekstra": {"id": "maske", "ad": "Arındırıcı Yüz Maskesi", "fiyat": "İşlem üzerine ücretsiz"}
+}

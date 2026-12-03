@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ISIM}} · Randevu</title>
+<meta name="description" content="{{ISIM}} {{ALT}} – {{SEHIR}}. Online randevu: boş saatleri gör, randevunu al.">
+<meta name="theme-color" content="#0b0b0b">
+<meta property="og:title" content="{{ISIM}} {{ALT}}">
+<meta property="og:description" content="Online randevu · {{SEHIR}} · {{SAAT_YAZI}}">
+<meta property="og:image" content="logo.png">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --zemin:#0b0b0b; --kart:#141414; --kart2:#1b1b1b; --cizgi:#2a2a2a; --yazi:#f3efe6; --soluk:#9a958b;
+  --altin:#c9a45c; --altin2:#e5cc94; --altin-koyu:#8f723c; --hata:#e0736b; --ok:#7fc59a;
+  --serif:'Cormorant Garamond', Georgia, serif; --sans:'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-variant-numeric:lining-nums;background:var(--zemin);color:var(--yazi);font-family:var(--sans);font-size:16px;line-height:1.5;min-height:100vh;
+  background-image:radial-gradient(ellipse 80% 40% at 50% -5%, rgba(201,164,92,.16), transparent 70%)}
+.kap{max-width:560px;margin:0 auto;padding:0 16px 48px}
+header{text-align:center;padding:28px 0 8px}
+header img{width:132px;height:132px;filter:drop-shadow(0 8px 28px rgba(201,164,92,.25))}
+h1{font-family:var(--serif);font-weight:600;font-size:30px;letter-spacing:.5px;margin-top:10px;line-height:1.15}
+.alt{color:var(--altin);font-size:12px;letter-spacing:4px;text-transform:uppercase;margin-top:6px}
+.cipler{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.cip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--cizgi);border-radius:99px;padding:7px 12px;
+  font-size:13px;color:var(--soluk);text-decoration:none;background:rgba(255,255,255,.02)}
+.cip:hover{border-color:var(--altin-koyu);color:var(--yazi)}
+.cip svg{width:15px;height:15px;stroke:var(--altin);fill:none;stroke-width:1.8}
+.demo{margin:16px 0 0;padding:10px 12px;border:1px dashed var(--altin-koyu);border-radius:10px;font-size:13px;color:var(--altin2);text-align:center}
+section{margin-top:28px}
+.baslik{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.baslik b{font-family:var(--sans);font-size:12px;font-weight:600;color:var(--altin);border:1px solid var(--altin-koyu);border-radius:50%;width:26px;height:26px;
+  display:inline-flex;align-items:center;justify-content:center;flex:none}
+.baslik h2{font-family:var(--serif);font-weight:600;font-size:23px}
+.hizmetler{display:grid;gap:8px}
+.hz{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--kart);border:1px solid var(--cizgi);
+  border-radius:14px;padding:14px;color:var(--yazi);font:inherit;cursor:pointer;transition:border-color .15s, background .15s}
+.hz:hover{border-color:#3a3a3a}
+.hz[aria-pressed=true]{border-color:var(--altin);background:linear-gradient(180deg,rgba(201,164,92,.10),rgba(201,164,92,.03))}
+.hz .ad{font-weight:600;font-size:15px}
+.hz .ek{color:var(--soluk);font-size:12.5px}
+.hz .fiyat{margin-left:auto;font-family:var(--serif);font-size:20px;font-weight:700;color:var(--altin2);white-space:nowrap}
+.hz .fiyat.kucuk{font-family:var(--sans);font-size:12.5px;font-weight:500;color:var(--soluk)}
+.rozet{display:inline-block;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:#111;background:var(--altin);border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.secim{display:flex;gap:10px;align-items:flex-start;background:var(--kart);border:1px dashed var(--cizgi);border-radius:14px;padding:13px 14px;margin-top:8px;cursor:pointer;font-size:14px}
+.secim input{accent-color:var(--altin);width:18px;height:18px;margin-top:2px;flex:none}
+.secim small{display:block;color:var(--altin2);font-size:12.5px}
+.gunler{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.gun{background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:9px 2px;text-align:center;color:var(--yazi);font:inherit;cursor:pointer}
+.gun span{display:block;font-size:10px;color:var(--soluk);text-transform:uppercase;letter-spacing:0;white-space:nowrap}
+.gun strong{display:block;font-family:var(--serif);font-size:22px;line-height:1.1}
+.gun[aria-pressed=true]{background:var(--altin);border-color:var(--altin);color:#111}
+.gun[aria-pressed=true] span{color:#3b2e14}
+.saatler{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.st{background:transparent;border:1px solid var(--altin-koyu);color:var(--yazi);border-radius:10px;padding:10px 0;font:inherit;font-size:15px;
+  font-variant-numeric:tabular-nums;cursor:pointer;transition:background .12s}
+.st:hover:not(:disabled){background:rgba(201,164,92,.12)}
+.st[aria-pressed=true]{background:var(--altin);color:#111;border-color:var(--altin);font-weight:600}
+.st:disabled{border-color:#232323;color:#4d4a45;background:#121212;cursor:not-allowed;text-decoration:line-through}
+.st.gecti{text-decoration:none;opacity:.45}
+.lejant{display:flex;gap:16px;font-size:12.5px;color:var(--soluk);margin-top:10px;flex-wrap:wrap}
+.lejant i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.bilgi{color:var(--soluk);font-size:14px;padding:12px 0}
+form{display:grid;gap:12px}
+label.alan{display:grid;gap:6px;font-size:13px;color:var(--soluk)}
+input[type=text],input[type=tel],textarea{width:100%;background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:13px 14px;
+  color:var(--yazi);font:inherit;font-size:16px;outline:none}
+input:focus,textarea:focus{border-color:var(--altin)}
+textarea{min-height:70px;resize:vertical}
+.onay{display:flex;gap:10px;font-size:12.5px;color:var(--soluk);align-items:flex-start}
+.onay input{accent-color:var(--altin);width:17px;height:17px;flex:none;margin-top:1px}
+.ozet{background:var(--kart2);border:1px solid var(--cizgi);border-radius:14px;padding:14px;font-size:14px;display:grid;gap:4px}
+.ozet div{display:flex;justify-content:space-between;gap:12px}
+.ozet span{color:var(--soluk)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:16px;font:inherit;font-weight:600;
+  font-size:16px;cursor:pointer;background:linear-gradient(180deg,var(--altin2),var(--altin));color:#141006;text-decoration:none}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.ikinci{background:transparent;border:1px solid var(--altin-koyu);color:var(--altin2)}
+.hata{color:var(--hata);font-size:14px;min-height:1em}
+.tamam{text-align:center;background:var(--kart);border:1px solid var(--altin-koyu);border-radius:18px;padding:28px 18px;margin-top:28px}
+.tamam .ikon{width:58px;height:58px;border-radius:50%;border:1.5px solid var(--altin);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.tamam .ikon svg{width:28px;height:28px;stroke:var(--altin);fill:none;stroke-width:2}
+.tamam h2{font-family:var(--serif);font-size:28px;font-weight:600}
+.tamam p{color:var(--soluk);font-size:14.5px;margin-top:6px}
+.tamam .ozet{text-align:left;margin:18px 0}
+.tamam .btns{display:grid;gap:8px}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--cizgi);text-align:center;color:var(--soluk);font-size:13px;display:grid;gap:4px}
+footer b{color:var(--yazi);font-weight:500}
+[hidden]{display:none!important}
+@media (max-width:380px){ .saatler{grid-template-columns:repeat(3,minmax(0,1fr))} .gun strong{font-size:19px} h1{font-size:26px} }
+</style>
+</head>
+<body>
+<div class="kap">
+  <header>
+    <img src="logo.svg" alt="{{ISIM}} logosu">
+    <h1>{{ISIM}}</h1>
+    <div class="alt" lang="en">{{ALT_HTML}}</div>
+    <div class="cipler">
+      <a class="cip" id="haritaLink" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>{{SEMT}}</a>
+      <span class="cip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{SAAT_YAZI}}</span>
+      <a class="cip" id="igLink" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg>@{{INSTAGRAM}}</a>
+    </div>
+    <div class="demo" id="demoNot" hidden>Önizleme modu: randevular gerçek değildir, sadece bu cihazda saklanır.</div>
+  </header>
+
+  <main id="akış">
+    <section>
+      <div class="baslik"><b>1</b><h2>Hizmet seçin</h2></div>
+      <div class="hizmetler" id="hizmetler"></div>
+      <label class="secim"><input type="checkbox" id="maske"><span><span id="maskeAd"></span><small id="maskeNot"></small></span></label>
+    </section>
+
+    <section>
+      <div class="baslik"><b>2</b><h2>Gün seçin</h2></div>
+      <div class="gunler" id="gunler"></div>
+    </section>
+
+    <section>
+      <div class="baslik"><b>3</b><h2>Saat seçin</h2></div>
+      <div id="saatDurum" class="bilgi">Önce bir hizmet seçin.</div>
+      <div class="saatler" id="saatler"></div>
+      <div class="lejant"><span><i style="border:1px solid var(--altin-koyu)"></i>Boş</span><span><i style="background:#121212;border:1px solid #2b2b2b"></i>Dolu</span><span><i style="background:var(--altin)"></i>Seçiminiz</span></div>
+    </section>
+
+    <section>
+      <div class="baslik"><b>4</b><h2>Bilgileriniz</h2></div>
+      <form id="form" novalidate>
+        <label class="alan">Ad Soyad<input type="text" id="ad" autocomplete="name" maxlength="60" required></label>
+        <label class="alan">Telefon (WhatsApp)<input type="tel" id="tel" autocomplete="tel" inputmode="tel" placeholder="05XX XXX XX XX" maxlength="18" required></label>
+        <label class="alan">Not (isteğe bağlı)<textarea id="not" maxlength="200" placeholder="Örn. kısa kesim, fade…"></textarea></label>
+        <div class="ozet" id="ozet" hidden></div>
+        <label class="onay"><input type="checkbox" id="kvkk">Adımın ve telefonumun yalnızca randevu için kullanılmasını ve randevu bilgisinin WhatsApp'tan gönderilmesini kabul ediyorum.</label>
+        <div class="hata" id="hata" role="alert"></div>
+        <button class="btn" id="gonder" type="submit" disabled>Randevu İste</button>
+      </form>
+    </section>
+  </main>
+
+  <div class="tamam" id="tamam" hidden>
+    <div class="ikon"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h2>Talebiniz alındı</h2>
+    <p>{{AD}} randevunuzu onayladığında WhatsApp'tan bilgilendirileceksiniz.</p>
+    <div class="ozet" id="tamamOzet"></div>
+    <div class="btns">
+      <a class="btn ikinci" id="waBtn" target="_blank" rel="noopener" hidden>WhatsApp'tan yaz</a>
+      <a class="btn ikinci" id="igBtn" target="_blank" rel="noopener">Instagram'da takip et</a>
+      <button class="btn ikinci" id="yeni" type="button">Yeni randevu</button>
+    </div>
+  </div>
+
+  <footer>
+    <b>{{ISIM}} {{ALT_HTML}}</b>
+    <span id="adresYazi"></span>
+    <span>{{SAAT_YAZI}}</span>
+  </footer>
+</div>
+
+<script src="ayar.js"></script>
+<script src="api.js"></script>
+<script>
+(function(){
+  const A = AYAR, S = SUNUCU, Y = S.yardim;
+  const $ = id => document.getElementById(id);
+  const GUN_AD = ["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"];
+  const AY = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+  const GUN_UZUN = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+  const durum = { hizmet:null, gun:null, saat:null, dolu:{} };
+
+  $("haritaLink").href = A.HARITA;
+  $("igLink").href = $("igBtn").href = "https://instagram.com/" + A.INSTAGRAM;
+  $("adresYazi").textContent = A.ADRES;
+  $("demoNot").hidden = !S.demo;
+  $("maskeAd").textContent = A.EKSTRA.ad + " ekle";
+  $("maskeNot").textContent = A.EKSTRA.fiyat;
+  if (!A.EKSTRA || !A.EKSTRA.ad) $("maske").closest("label").hidden = true;
+  if (A.WHATSAPP) { $("waBtn").hidden = false; $("waBtn").href = "https://wa.me/" + A.WHATSAPP; }
+
+  function tarihYazi(g){ const d = new Date(g + "T12:00:00"); return d.getDate() + " " + AY[d.getMonth()] + " " + GUN_UZUN[d.getDay()]; }
+  function sureYazi(dk){ return dk >= 60 ? (Math.floor(dk/60) + " sa" + (dk%60 ? " " + dk%60 + " dk" : "")) : dk + " dk"; }
+
+  // 1. hizmetler
+  A.HIZMETLER.forEach(h => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "hz"; b.setAttribute("aria-pressed","false");
+    const kucuk = !/\d/.test(h.fiyat);
+    b.innerHTML = `<div><div class="ad"></div><div class="ek"></div></div><div class="fiyat${kucuk ? " kucuk" : ""}"></div>`;
+    b.querySelector(".ad").textContent = h.ad;
+    if (h.one) b.querySelector(".ad").insertAdjacentHTML("beforeend", '<span class="rozet">Avantajlı</span>');
+    b.querySelector(".ek").textContent = (h.alt ? h.alt + " · " : "") + "~" + sureYazi(h.sure);
+    b.querySelector(".fiyat").textContent = h.fiyat;
+    b.onclick = () => { durum.hizmet = h; document.querySelectorAll(".hz").forEach(x => x.setAttribute("aria-pressed", x === b)); durum.saat = null; saatleriCiz(); guncelle(); };
+    $("hizmetler").appendChild(b);
+  });
+
+  // 2. günler
+  Y.gunler().forEach((g, i) => {
+    const d = new Date(g + "T12:00:00");
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "gun"; b.setAttribute("aria-pressed", i === 0);
+    b.innerHTML = `<span>${i === 0 ? "Bugün" : i === 1 ? "Yarın" : GUN_AD[d.getDay()]}</span><strong>${d.getDate()}</strong>`;
+    b.setAttribute("aria-label", tarihYazi(g));
+    b.onclick = () => { durum.gun = g; durum.saat = null; document.querySelectorAll(".gun").forEach(x => x.setAttribute("aria-pressed", x === b)); saatleriCiz(); guncelle(); };
+    $("gunler").appendChild(b);
+  });
+  durum.gun = Y.gunler()[0];
+
+  // 3. saatler
+  function saatleriCiz(){
+    const kutu = $("saatler"); kutu.innerHTML = "";
+    if (!durum.hizmet) { $("saatDurum").hidden = false; $("saatDurum").textContent = "Önce bir hizmet seçin."; return; }
+    const dolu = new Set(durum.dolu[durum.gun] || []);
+    const ac = Y.dk(A.ACILIS), kap = Y.dk(A.KAPANIS), sure = durum.hizmet.sure;
+    const simdi = new Date(), bugun = Y.gunStr(simdi) === durum.gun, simdiDk = simdi.getHours()*60 + simdi.getMinutes() + 15;
+    let bos = 0;
+    for (let t = ac; t + sure <= kap; t += A.ADIM) {
+      const s = Y.saat(t);
+      let uygun = true;
+      for (let u = t; u < t + sure; u += A.ADIM) if (dolu.has(Y.saat(u))) uygun = false;
+      const gecti = bugun && t < simdiDk;
+      if (gecti) continue;
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "st"; b.textContent = s;
+      b.disabled = !uygun;
+      b.setAttribute("aria-label", s + (uygun ? " boş" : " dolu"));
+      b.setAttribute("aria-pressed", durum.saat === s);
+      b.onclick = () => { durum.saat = s; document.querySelectorAll(".st").forEach(x => x.setAttribute("aria-pressed", x === b)); guncelle(); };
+      kutu.appendChild(b);
+      if (uygun) bos++;
+    }
+    $("saatDurum").hidden = bos > 0;
+    $("saatDurum").textContent = kutu.children.length ? "Bu gün için boş saat kalmadı, başka bir gün seçin." : "Bugünün çalışma saatleri doldu, başka bir gün seçin.";
+  }
+
+  async function yukle(){
+    try { const r = await S.hafta(); durum.dolu = r.dolu || {}; }
+    catch(e) { $("saatDurum").hidden = false; $("saatDurum").textContent = "Saatler yüklenemedi, sayfayı yenileyin."; return; }
+    if (durum.saat) {   // seçili saat bu arada dolduysa seçimi kaldır
+      const d = new Set(durum.dolu[durum.gun] || []);
+      for (let u = Y.dk(durum.saat); u < Y.dk(durum.saat) + durum.hizmet.sure; u += A.ADIM) if (d.has(Y.saat(u))) durum.saat = null;
+    }
+    saatleriCiz(); guncelle();
+  }
+
+  function telTemiz(t){ let d = t.replace(/\D/g, ""); if (d.startsWith("90")) d = d.slice(2); if (d.startsWith("0")) d = d.slice(1); return d; }
+  function guncelle(){
+    const h = durum.hizmet, tamam = h && durum.gun && durum.saat;
+    $("ozet").hidden = !tamam;
+    if (tamam) {
+      $("ozet").innerHTML = "";
+      [["Hizmet", h.ad + ($("maske").checked ? " + Yüz maskesi" : "")], ["Tarih", tarihYazi(durum.gun)], ["Saat", durum.saat], ["Ücret", h.fiyat]].forEach(([k, v]) => {
+        const r = document.createElement("div"); r.innerHTML = "<span></span><b></b>"; r.firstChild.textContent = k; r.lastChild.textContent = v; $("ozet").appendChild(r);
+      });
+    }
+    const adOk = $("ad").value.trim().length >= 3, telOk = /^5\d{9}$/.test(telTemiz($("tel").value));
+    $("gonder").disabled = !(tamam && adOk && telOk && $("kvkk").checked);
+  }
+  ["ad","tel","kvkk","maske"].forEach(id => $(id).addEventListener("input", guncelle));
+  $("maske").addEventListener("change", guncelle);
+
+  $("form").onsubmit = async ev => {
+    ev.preventDefault();
+    $("hata").textContent = "";
+    $("gonder").disabled = true; $("gonder").textContent = "Gönderiliyor…";
+    const v = { hizmet: durum.hizmet.id, gun: durum.gun, saat: durum.saat, ad: $("ad").value.trim(),
+                tel: "0" + telTemiz($("tel").value), not: $("not").value.trim(), maske: $("maske").checked };
+    try {
+      await S.talep(v);
+      $("tamamOzet").innerHTML = $("ozet").innerHTML;
+      $("akış").hidden = true; $("tamam").hidden = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (e) {
+      $("hata").textContent = e.message || "Bir sorun oluştu, tekrar deneyin.";
+      durum.saat = null; await yukle();
+    } finally { $("gonder").textContent = "Randevu İste"; }
+  };
+  $("yeni").onclick = () => { $("tamam").hidden = true; $("akış").hidden = false; durum.saat = null; $("not").value = ""; yukle(); };
+
+  yukle();
+  setInterval(() => { if (!document.hidden && !$("akış").hidden) yukle(); }, 30000);
+})();
+</script>
+</body>
+</html>
