@@ -71,7 +71,7 @@ def olustur(yol):
         "INSTAGRAM": b["instagram"], "ADRES": b["adres"],
         "HARITA": b.get("harita") or "https://www.google.com/maps/search/?api=1&query=" + __import__("urllib.parse").parse.quote(b["adres"]),
         "ACILIS": b["acilis"], "KAPANIS": b["kapanis"], "ADIM": b["adim"], "GUN": b["gun"],
-        "HIZMETLER": b["hizmetler"], "EKSTRA": b.get("ekstra") or {"id": "", "ad": "", "fiyat": ""},
+        "HIZMETLER": b["hizmetler"], "SURE_GOSTER": b.get("sure_goster", True), "EKSTRA": b.get("ekstra") or {"id": "", "ad": "", "fiyat": ""},
     }
     open(os.path.join(site, "ayar.js"), "w", encoding="utf-8", newline="\n").write(
         "// " + b["isim"] + " – site ayarları (olustur.py üretir; elle değiştirmeyin, berberler/" + slug + ".json'u düzenleyin)\n"

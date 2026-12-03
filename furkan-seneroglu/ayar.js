@@ -14,12 +14,6 @@ window.AYAR = {
  "GUN": 7,
  "HIZMETLER": [
   {
-   "id": "kesim",
-   "ad": "Saç Analizi ve Kesim",
-   "fiyat": "400 ₺",
-   "sure": 30
-  },
-  {
    "id": "kesim_yikama",
    "ad": "Saç Analizi ve Kesim + Yıkama",
    "fiyat": "500 ₺",
@@ -70,6 +64,7 @@ window.AYAR = {
    "sure": 90
   }
  ],
+ "SURE_GOSTER": false,
  "EKSTRA": {
   "id": "maske",
   "ad": "Arındırıcı Yüz Maskesi",

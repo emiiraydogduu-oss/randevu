@@ -194,7 +194,8 @@ footer b{color:var(--yazi);font-weight:500}
     b.innerHTML = `<div><div class="ad"></div><div class="ek"></div></div><div class="fiyat${kucuk ? " kucuk" : ""}"></div>`;
     b.querySelector(".ad").textContent = h.ad;
     if (h.one) b.querySelector(".ad").insertAdjacentHTML("beforeend", '<span class="rozet">Avantajlı</span>');
-    b.querySelector(".ek").textContent = (h.alt ? h.alt + " · " : "") + "~" + sureYazi(h.sure);
+    b.querySelector(".ek").textContent = A.SURE_GOSTER === false ? (h.alt || "") : (h.alt ? h.alt + " · " : "") + "~" + sureYazi(h.sure);
+    if (!b.querySelector(".ek").textContent) b.querySelector(".ek").remove();
     b.querySelector(".fiyat").textContent = h.fiyat;
     b.onclick = () => { durum.hizmet = h; document.querySelectorAll(".hz").forEach(x => x.setAttribute("aria-pressed", x === b)); durum.saat = null; saatleriCiz(); guncelle(); };
     $("hizmetler").appendChild(b);
