@@ -17,7 +17,7 @@ window.AYAR = {
    "id": "kesim_yikama",
    "ad": "Saç Analizi ve Kesim + Yıkama",
    "fiyat": "500 ₺",
-   "sure": 60
+   "sure": 30
   },
   {
    "id": "sakal",
@@ -36,7 +36,7 @@ window.AYAR = {
    "ad": "Komple Bakım Paketi",
    "alt": "Saç Analizi + Kesim + Sakal + Yıkama + Yüz Maskesi",
    "fiyat": "600 ₺",
-   "sure": 60,
+   "sure": 30,
    "one": true
   },
   {
@@ -49,19 +49,19 @@ window.AYAR = {
    "id": "brezilya",
    "ad": "Brezilya Fönü",
    "fiyat": "İşleme göre",
-   "sure": 120
+   "sure": 30
   },
   {
    "id": "keratin",
    "ad": "Keratin Botoks",
    "fiyat": "İşleme göre",
-   "sure": 120
+   "sure": 30
   },
   {
    "id": "perma",
    "ad": "Perma",
    "fiyat": "İşleme göre",
-   "sure": 90
+   "sure": 30
   }
  ],
  "SURE_GOSTER": false,

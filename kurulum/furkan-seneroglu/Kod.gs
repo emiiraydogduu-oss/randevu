@@ -14,14 +14,14 @@ var BASLIK = ['id', 'olusturma', 'gun', 'saat', 'sure', 'hizmet', 'ad', 'tel', '
 var ACILIS = 540, KAPANIS = 1260, ADIM = 30, GUN = 7;
 var TZ = 'Europe/Istanbul';
 var HIZMET = {
-  kesim_yikama: { ad: "Saç Analizi ve Kesim + Yıkama", sure: 60 },
+  kesim_yikama: { ad: "Saç Analizi ve Kesim + Yıkama", sure: 30 },
   sakal: { ad: "Sakal Tasarım", sure: 30 },
   yikama: { ad: "Saç Yıkama ve Bakım", sure: 30 },
-  komple: { ad: "Komple Bakım Paketi", sure: 60 },
+  komple: { ad: "Komple Bakım Paketi", sure: 30 },
   agda: { ad: "Ağda Uygulaması", sure: 30 },
-  brezilya: { ad: "Brezilya Fönü", sure: 120 },
-  keratin: { ad: "Keratin Botoks", sure: 120 },
-  perma: { ad: "Perma", sure: 90 }
+  brezilya: { ad: "Brezilya Fönü", sure: 30 },
+  keratin: { ad: "Keratin Botoks", sure: 30 },
+  perma: { ad: "Perma", sure: 30 }
 };
 var DOLU_DURUM = { BEKLIYOR: 1, ONAYLANDI: 1, KAPALI: 1 };
 var ADRES = "Camiikebir, 69000 Bayburt/Merkez";
