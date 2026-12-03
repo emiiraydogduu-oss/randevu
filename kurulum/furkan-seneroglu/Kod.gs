@@ -15,6 +15,7 @@ var ACILIS = 540, KAPANIS = 1260, ADIM = 30, GUN = 7;
 var TZ = 'Europe/Istanbul';
 var HIZMET = {
   kesim: { ad: "Saç Analizi ve Kesim", sure: 30 },
+  kesim_yikama: { ad: "Saç Analizi ve Kesim + Yıkama", sure: 60 },
   sakal: { ad: "Sakal Tasarım", sure: 30 },
   yikama: { ad: "Saç Yıkama ve Bakım", sure: 30 },
   komple: { ad: "Komple Bakım Paketi", sure: 60 },

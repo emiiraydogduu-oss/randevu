@@ -20,6 +20,12 @@ window.AYAR = {
    "sure": 30
   },
   {
+   "id": "kesim_yikama",
+   "ad": "Saç Analizi ve Kesim + Yıkama",
+   "fiyat": "500 ₺",
+   "sure": 60
+  },
+  {
    "id": "sakal",
    "ad": "Sakal Tasarım",
    "fiyat": "200 ₺",
@@ -34,7 +40,7 @@ window.AYAR = {
   {
    "id": "komple",
    "ad": "Komple Bakım Paketi",
-   "alt": "Saç + Sakal + Yıkama",
+   "alt": "Saç Analizi + Kesim + Sakal + Yıkama + Yüz Maskesi",
    "fiyat": "600 ₺",
    "sure": 60,
    "one": true
